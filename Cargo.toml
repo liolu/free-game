@@ -1,0 +1,51 @@
+[package]
+name = "pecherie"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Seulement ce dont le jeu se sert (2D, interface, texte) : pas de 3D, glTF, son, manette,
+# scènes ni picking — l'exe est bien plus léger
+bevy = { version = "0.20.1", default-features = false, features = [
+    "std",
+    "async_executor",
+    "multi_threaded",
+    "reflect_auto_register",
+    "bevy_asset",
+    "bevy_winit",
+    "bevy_window",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_camera",
+    "bevy_color",
+    "bevy_image",
+    "bevy_mesh",
+    "bevy_shader",
+    "bevy_material",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_ui_render",
+    "default_font",
+    "keyboard",
+    "mouse",
+    "png",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Exe léger à distribuer : `cargo build --profile leger` → target\leger\pecherie.exe
+[profile.leger]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

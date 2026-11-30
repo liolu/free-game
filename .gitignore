@@ -1,0 +1,22 @@
+# Build
+/target/
+
+# Partie du joueur et journaux
+sauvegarde.json
+sauvegarde.json.tmp
+entrees.log
+reglages.txt
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Rust
+**/*.rs.bk
+
+# Notes locales pour Claude
+CLAUDE.md
+
+# L'exe est publie dans les Releases GitHub
+*.exe
